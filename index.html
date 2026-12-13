@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Bilan Énergétique &amp; Plan d'Économies — Haasrode</title>
+  <meta name="description" content="Synthèse énergétique interactive (électricité, panneaux solaires, recharge EV, tarif capacitaire et gaz naturel) pour Haasrode." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-meta">
+        <span class="meta-location">Haasrode · Fluvius Zenne-Dijle</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span class="meta-date">Mis à jour le 13 décembre 2026</span>
+      </div>
+      <h1>Bilan énergétique &amp; plan d'économies</h1>
+      <p class="lead">
+        Analyse complète basée sur <strong>3 années de données Fluvius</strong> (quarts d'heure électricité et heures gaz), vos <strong>décomptes Bolt réels</strong> et le suivi de votre borne de recharge remboursée par l'employeur.
+      </p>
+      <nav class="quick-nav" aria-label="Sections du bilan">
+        <a href="#synthese">Vue d'ensemble</a>
+        <a href="#graphiques">Graphiques &amp; simulateur EV</a>
+        <a href="#machines">Machines : nuit ou soleil ?</a>
+        <a href="#fournisseur">Bolt vs EnergyVision</a>
+        <a href="#decompte">Décompte fin janvier</a>
+        <a href="#actions">Plan d'action</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Urgent practical reminder -->
+    <aside class="notice-banner" role="note">
+      <div class="notice-icon" aria-hidden="true">!</div>
+      <div class="notice-body">
+        <strong>Petit rappel rapide sur votre borne EV :</strong> votre application indiquait <em>« Dernière synchronisation il y a un mois »</em> (avec un <code>?</code> orange sur décembre). Pensez à vous approcher de la borne et à appuyer sur <strong>Synchroniser maintenant</strong> (Bluetooth) afin de sécuriser votre remboursement de fin d'année.
+      </div>
+    </aside>
+
+    <!-- 1. Executive KPIs -->
+    <section id="synthese" class="section">
+      <div class="section-head">
+        <h2>L'essentiel en 4 chiffres</h2>
+        <p class="section-sub">Période de référence : 12 derniers mois complets (décembre 2025 – novembre 2026).</p>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card kpi-highlight">
+          <span class="kpi-label">Gain total dans votre poche</span>
+          <strong class="kpi-value mono">600 – 1.000+ €/an</strong>
+          <span class="kpi-detail">Fournisseur + limite pic EV + recharge solaire</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Économie EnergyVision</span>
+          <strong class="kpi-value mono text-green">−347 € <small>An 1</small></strong>
+          <span class="kpi-detail">−297 €/an dès l'an 2 vs Bolt (100 % pour vous)</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Gain pic &amp; solaire EV</span>
+          <strong class="kpi-value mono text-green">+255 à +475 €/an</strong>
+          <span class="kpi-detail">Votre pic de 8,48 kW coûte aujourd'hui 505 €/an</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Décompte Bolt (fin jan '27)</span>
+          <strong class="kpi-value mono text-green">+150 à +380 €</strong>
+          <span class="kpi-detail">Remboursement attendu — pas de mauvaise surprise</span>
+        </article>
+      </div>
+
+      <div class="profile-strip">
+        <div class="profile-item">
+          <span class="profile-k">Électricité prélevée</span>
+          <span class="profile-v mono">4.521 kWh/an</span>
+          <span class="profile-s">1.560 jour · 2.961 nuit (dont ~1.800 kWh EV)</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-k">Injection solaire</span>
+          <span class="profile-v mono">3.993 kWh/an</span>
+          <span class="profile-s">Onduleur ~4 kW · payé seulement 2,74 c€ chez Bolt</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-k">Pic mensuel moyen</span>
+          <span class="profile-v mono text-coral">8,48 kW</span>
+          <span class="profile-s">Min 7,88 · Max 9,03 kW (lié à la borne EV)</span>
+        </div>
+        <div class="profile-item">
+          <span class="profile-k">Gaz naturel</span>
+          <span class="profile-v mono">21.555 kWh/an</span>
+          <span class="profile-s">1.888 m³ · dont 3.040 kWh la nuit en hiver</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Charts & EV Simulator -->
+    <section id="graphiques" class="section">
+      <div class="section-head">
+        <h2>Explorez vos courbes &amp; simulez vos gains EV</h2>
+        <p class="section-sub">Cliquez sur un onglet puis survolez (ou touchez) les barres pour afficher le détail mensuel ou horaire.</p>
+      </div>
+
+      <div class="explorer-panel">
+        <div class="tab-bar" role="tablist" aria-label="Graphiques énergétiques">
+          <button id="tab-elec" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="elec">Électricité &amp; Solaire</button>
+          <button id="tab-peak" class="tab-btn" role="tab" aria-selected="false" data-tab="peak">Pics &amp; Simulateur EV</button>
+          <button id="tab-gas" class="tab-btn" role="tab" aria-selected="false" data-tab="gas">Gaz naturel (12 mois)</button>
+          <button id="tab-profile" class="tab-btn" role="tab" aria-selected="false" data-tab="profile">Profil 24h</button>
+        </div>
+
+        <div id="chart-metrics" class="chart-metrics"></div>
+
+        <div class="chart-stage">
+          <canvas id="mainChart" aria-label="Graphique interactif de consommation énergétique"></canvas>
+          <div id="chartTooltip" class="chart-tooltip hidden" role="status"></div>
+        </div>
+
+        <div id="chart-legend" class="chart-legend"></div>
+
+        <!-- Dual interactive EV & Solar Arbitrage Simulator -->
+        <div id="ev-simulator" class="sim-box hidden">
+          <div class="sim-head">
+            <h3>Simulateur : impact réel dans votre poche (avec remboursement employeur 31,8 c€/kWh)</h3>
+            <p>Votre employeur rembourse un montant fixe par kWh (tarif CREG), mais <strong>ne couvre pas</strong> le surcoût de tarif capacitaire Fluvius causé par les charges à 8–9 kW.</p>
+          </div>
+
+          <div class="sim-sliders">
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="slider-peak">Puissance max réglée dans la voiture</label>
+                <span id="val-peak" class="mono slider-val">4,2 kW</span>
+              </div>
+              <input id="slider-peak" type="range" min="3.7" max="8.5" step="0.1" value="4.2" />
+              <div class="slider-hints"><span>3,7 kW (16 A mono)</span><span>4,1 kW (6 A tri)</span><span>8,5 kW (actuel)</span></div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="slider-solar">Part rechargée en journée sur vos panneaux</label>
+                <span id="val-solar" class="mono slider-val">1.000 kWh/an</span>
+              </div>
+              <input id="slider-solar" type="range" min="250" max="1600" step="50" value="1000" />
+              <div class="slider-hints"><span>250 kWh (actuel)</span><span>1.000 kWh (télétravail/w-e)</span><span>1.600 kWh</span></div>
+            </div>
+          </div>
+
+          <div class="sim-results">
+            <div class="sim-res-card">
+              <span class="sim-res-k">Aujourd'hui (8,48 kW · nuit)</span>
+              <strong class="mono text-coral">−88 €/an</strong>
+              <span class="sim-res-s">668 € remboursés − 756 € de coût réel (dont 255 € de surcoût pic)</span>
+            </div>
+            <div class="sim-res-card sim-res-after">
+              <span class="sim-res-k">Avec votre réglage simulé</span>
+              <strong id="sim-net-val" class="mono text-green">+387 €/an</strong>
+              <span id="sim-net-sub" class="sim-res-s">668 € remboursés − 281 € de coût réel</span>
+            </div>
+            <div class="sim-res-card sim-res-gain">
+              <span class="sim-res-k">Gain net par rapport à aujourd'hui</span>
+              <strong id="sim-gain-val" class="mono text-green">+475 €/an</strong>
+              <span id="sim-gain-sub" class="sim-res-s">Capacitaire + arbitrage solaire (31,8 c€ vs 4,0 c€)</span>
+            </div>
+          </div>
+
+          <p class="sim-note">
+            <strong>Astuce pratique pour votre borne Nexxtender :</strong> inutile de toucher à l'application de la borne. Réglez simplement la limite d'ampérage <strong>directement dans le menu ou l'application de la voiture</strong> (ex. <code>6 A</code> en triphasé = <code>4,1 kW</code>, ou <code>16 A</code> en monophasé = <code>3,7 kW</code>). En 10 heures de nuit, vous rechargez toujours plus de <code>40 kWh</code> (&gt; 200 km) et le remboursement employeur reste 100 % identique.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Extra Question: Night/Weekend vs Daytime Solar -->
+    <section id="machines" class="section">
+      <div class="section-head">
+        <h2>Faut-il encore lancer ses machines la nuit ou le week-end ?</h2>
+        <p class="section-sub">Réponse claire pour votre lave-linge, lave-vaisselle et sèche-linge (calcul basé sur votre tarif réel et Fluvius Zenne-Dijle).</p>
+      </div>
+
+      <div class="verdict-box">
+        <div class="verdict-toggle" role="group" aria-label="Choisir le contrat à comparer">
+          <button id="btn-mode-bolt" class="mode-btn is-active" data-mode="bolt">Aujourd'hui : Bolt Variable</button>
+          <button id="btn-mode-ev" class="mode-btn" data-mode="ev">Demain : EnergyVision</button>
+        </div>
+
+        <div id="machine-cards" class="machine-grid"></div>
+
+        <div id="machine-summary" class="machine-takeaway"></div>
+      </div>
+    </section>
+
+    <!-- 4. Supplier Comparison -->
+    <section id="fournisseur" class="section">
+      <div class="section-head">
+        <h2>Comparatif fournisseur : Bolt Variable vs EnergyVision</h2>
+        <p class="section-sub">Comparaison à <strong>indices de marché réels identiques</strong> (tirés directement de vos derniers décomptes Bolt : Belpex 81 €/MWh, TTF 31,7 €/MWh).</p>
+      </div>
+
+      <div class="callout-grid">
+        <article class="insight-card">
+          <h3>La grosse surprise de votre décompte Bolt</h3>
+          <p>
+            Alors que la carte tarifaire Bolt annonce ~4,7 c€/kWh, votre décompte réel montre que vous n'avez reçu en moyenne que <strong>2,74 c€/kWh</strong> pour votre solaire : <code>3,61 c€</code> en semaine et à peine <strong><code>0,38 c€/kWh</code> le week-end</strong> !
+          </p>
+          <p>
+            Avec <strong>EnergyVision Injection Fixe 3 ans</strong> (<strong>4,00 c€/kWh FIXE</strong> 7j/7), vous gagnez donc <strong>aussi sur l'électricité</strong> (−104 €/an), en plus du gaz.
+          </p>
+        </article>
+        <article class="insight-card">
+          <h3>Frais fixes &amp; gaz : le vrai poids de Bolt</h3>
+          <p>
+            Chez Bolt, vous payez <code>10,99 €/mois</code> pour l'électricité <strong>et</strong> <code>10,99 €/mois</code> pour le gaz, soit <strong>263,76 €/an</strong> rien qu'en abonnement (contre <code>50 €</code> l'an 1 et <code>100 €/an</code> ensuite chez EnergyVision).
+          </p>
+          <p>
+            Sur vos <strong>21.555 kWh de gaz</strong>, EnergyVision <em>Gas Variabel</em> économise à lui seul <strong>~242 € l'an 1</strong> (et ~192 €/an ensuite).
+          </p>
+        </article>
+      </div>
+
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Part fournisseur / an <span class="th-sub">(TTC 6 %, prix marché réels 25/26)</span></th>
+              <th>Bolt Variable <span class="th-sub">Contrat actuel</span></th>
+              <th class="col-rec">EnergyVision Injection Fixe 3 ans + Gaz Var. <span class="th-sub">Recommandé (18/20 Greenpeace)</span></th>
+              <th>EnergyVision 1.800 kWh fixe + Gaz Var. <span class="th-sub">Injection variable (~1 c€)</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Frais fixes élec + gaz <small>(An 1 / An 2+)</small></td>
+              <td class="mono">263,76 € / 263,76 €</td>
+              <td class="mono col-rec"><strong>50 €</strong> / 100 € <small>(−50 € promo gaz)</small></td>
+              <td class="mono">15 € / 100 € <small>(−85 € promos)</small></td>
+            </tr>
+            <tr>
+              <td>Électricité nette <small>(4.521 kWh + GSC − 3.993 inj.)</small></td>
+              <td class="mono">595 € <small>(inj. réelle 2,74 c€)</small></td>
+              <td class="mono col-rec"><strong>491 €</strong> <small>(inj. fixe 4,00 c€)</small></td>
+              <td class="mono">594 € <small>(An 2 : 629 €)</small></td>
+            </tr>
+            <tr>
+              <td>Gaz naturel <small>(21.555 kWh)</small></td>
+              <td class="mono">1.084 €</td>
+              <td class="mono col-rec"><strong>842 €</strong> <small>(An 2 : 892 €)</small></td>
+              <td class="mono">842 € <small>(An 2 : 892 €)</small></td>
+            </tr>
+            <tr class="row-total">
+              <td>Total fournisseur — Année 1</td>
+              <td class="mono">1.680 €</td>
+              <td class="mono col-rec"><strong>1.333 €</strong> <span class="badge-save">−347 €</span></td>
+              <td class="mono">1.436 € <span class="badge-save-muted">−243 €</span></td>
+            </tr>
+            <tr class="row-total">
+              <td>Total fournisseur — Dès l'Année 2</td>
+              <td class="mono">1.680 €</td>
+              <td class="mono col-rec"><strong>1.383 €</strong> <span class="badge-save">−297 €/an</span></td>
+              <td class="mono">1.521 € <span class="badge-save-muted">−158 €/an</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-footnote">
+        Les coûts réseau Fluvius et accises sont identiques quel que soit le fournisseur (seul le tarif capacitaire dépend de votre pic mensuel). Le remboursement employeur (31,8 c€/kWh) étant indépendant du fournisseur, <strong>100 % des ~300–347 €/an économisés restent dans votre poche</strong>.
+      </p>
+    </section>
+
+    <!-- 5. Upcoming Jan 2027 Settlement & Watch-outs -->
+    <section id="decompte" class="section">
+      <div class="section-head">
+        <h2>Votre prochain décompte Bolt (fin janvier 2027) &amp; points d'attention</h2>
+        <p class="section-sub">Estimation basée sur votre consommation réelle du 01/02/2026 au 12/12/2026, prolongée jusqu'au 31/01/2027.</p>
+      </div>
+
+      <div class="forecast-grid">
+        <article class="forecast-card">
+          <h3>Prévision de décompte fin janvier 2027</h3>
+          <p>Vos acomptes actuels (<strong>159,56 €/mois</strong> élec + <strong>151,89 €/mois</strong> gaz = <strong>311,45 €/mois</strong>, plus les acomptes de janvier 2026 reportés) couvrent largement votre année :</p>
+          <ul class="clean-list">
+            <li><strong>Électricité :</strong> ~4.495 kWh projetés (contre 4.844 kWh estimés par Bolt) et pic en légère baisse (8,35 kW) &rarr; <strong>~190 à 250 € remboursés</strong>.</li>
+            <li><strong>Gaz naturel :</strong> ~21.900 kWh projetés (proche des 22.177 kWh estimés par Bolt) &rarr; <strong>~0 à 130 € remboursés</strong> selon le froid en janvier.</li>
+            <li><strong>Solde combiné attendu :</strong> <strong class="text-green">entre +150 € et +380 € en votre faveur</strong>.</li>
+          </ul>
+          <p class="small-muted">
+            Le contrat Bolt est résiliable <strong>sans frais à tout moment</strong> (préavis légal de 3 semaines). Vous pouvez demander le transfert vers EnergyVision dès maintenant (pour profiter du gaz moins cher en janvier) ou fixer la date de début au <strong>01/02/2027</strong> pour tomber pile sur votre fin d'année de facturation.
+          </p>
+        </article>
+
+        <article class="forecast-card">
+          <h3>Deux points à garder à l'œil (sans urgence)</h3>
+          <div class="watch-item">
+            <h4>1. Chauffage gaz la nuit en hiver (3.040 kWh entre 00h et 06h)</h4>
+            <p>Votre chaudière brûle en moyenne <code>1,9 à 4,2 kWh/h</code> toute la nuit en hiver. S'il s'agit de radiateurs (hors chauffage au sol), baisser la consigne nocturne de 2–3 °C peut économiser <strong>~150 à 250 €/an</strong>. En été (juin–sep), la consommation reste à ~14,8 kWh/j (~1,3 m³/j) pour l'eau chaude.</p>
+          </div>
+          <div class="watch-item">
+            <h4>2. Consommation nocturne d'été (+190 W en continu de mai à octobre)</h4>
+            <p>Trois années de suite (2024, 2025, 2026), une charge continue de ~190 W s'allume dès le mois de mai (ex. 1er mai 2025, 26 mai 2026) toute la nuit jusqu'en octobre, puis disparaît tout l'hiver. Sur les heures nocturnes, cela coûte <strong>~95 €/été</strong> (donc pas dramatique). Comme une pompe à eau de pluie saine consomme <code>0 W</code> la nuit sans puisage, un rapide contrôle en mai prochain permettra de vérifier qu'elle ne tourne pas sur une micro-fuite ou s'il s'agit d'un autre appareil saisonnier.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Action Checklist -->
+    <section id="actions" class="section">
+      <div class="section-head">
+        <h2>Votre plan d'action en 4 étapes</h2>
+        <p class="section-sub">Cochez les étapes au fur et à mesure (mémorisé localement dans votre navigateur).</p>
+      </div>
+
+      <div class="checklist" id="action-checklist">
+        <label class="check-row">
+          <input type="checkbox" data-key="sync_ev" />
+          <div class="check-content">
+            <strong>1. Synchroniser la borne Nexxtender en Bluetooth</strong>
+            <span>Ouvrir l'app près de la borne et appuyer sur <em>Synchroniser maintenant</em> pour récupérer les sessions récentes.</span>
+          </div>
+          <span class="check-tag">2 min · Maintenant</span>
+        </label>
+
+        <label class="check-row">
+          <input type="checkbox" data-key="limit_ev" />
+          <div class="check-content">
+            <strong>2. Limiter la puissance de charge dans le menu de la voiture (~4 kW)</strong>
+            <span>Régler sur <code>6 A</code> en triphasé (4,1 kW) ou <code>16 A</code> en monophasé (3,7 kW) + privilégier la charge en journée les jours de soleil.</span>
+          </div>
+          <span class="check-tag tag-green">+255 à +475 €/an</span>
+        </label>
+
+        <label class="check-row">
+          <input type="checkbox" data-key="switch_ev" />
+          <div class="check-content">
+            <strong>3. Passer chez EnergyVision (Injection Fixe 3 ans + Gaz Variable)</strong>
+            <span>Produit néerlandophone en Flandre : <em>Goedkope stroom met vaste injectieprijs 3 jaar</em> (4,00 c€ fixe) + <em>Gas Variabel</em> — date souhaitée immédiate ou <code>01/02/2027</code>.</span>
+          </div>
+          <span class="check-tag tag-green">+347 € An 1 · +297 €/an</span>
+        </label>
+
+        <label class="check-row">
+          <input type="checkbox" data-key="habits" />
+          <div class="check-content">
+            <strong>4. Lancer les machines en journée au soleil (10h–16h) &amp; vérifier le gaz nocturne</strong>
+            <span>Évitez simplement le cumul simultané gros appareil + charge EV. En mai prochain, jeter un œil rapide au +190 W nocturne d'été.</span>
+          </div>
+          <span class="check-tag">+150 à +300 €/an</span>
+        </label>
+      </div>
+
+      <div class="print-row">
+        <button id="btn-print" class="btn-outline" type="button">Imprimer / Enregistrer en PDF</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Bilan énergétique personnalisé · Haasrode (Fluvius Zenne-Dijle)</span>
+      <span>Dernière mise à jour : 13 décembre 2026</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
