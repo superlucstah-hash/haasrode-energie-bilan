@@ -124,7 +124,7 @@
       chartMetrics.innerHTML =
         pill("Surplus solaire (10h–16h)", "Pic ~2,16 kW", "Idéal pour machines & charge EV", "text-green") +
         pill("Charge EV actuelle (≥ 6 kW)", "1.863 kWh/an", "Surtout entre 18h et 04h (hors soleil)", "text-amber") +
-        pill("Base nocturne été (mai–oct)", "+190 W / nuit", "~95 €/été (contrôle rapide en mai)", "text-coral");
+        pill("Clim cave à vin (mai–oct)", "+190 W / 24h", "~110 €/été (dont 50 % sur soleil !)", "text-green");
     }
   }
 
