@@ -25,7 +25,7 @@
 
   let activeTab = "elec";
   let hoverIdx = -1;
-  let peakCap = 4.2;
+  let peakCap = 4.3;
   let solarEvKwh = 1000;
   let machineMode = "bolt";
   let hitZones = [];
@@ -62,26 +62,30 @@
   }
 
   function computeEvSim() {
-    const evTotal = 2100;
+    const evTotal = 2010; // exact reconstructed 12m EV total (Dec 25 - Nov 26)
+    const houseBasePeak = 4.13; // exact 12m pure household peak outside EV sessions
+    const curSolar = 82; // actual solar captured today at 7.4 kW
     const creg = 0.3182;
-    const reimb = evTotal * creg; // € 668.22
-    const gridCost = 0.265;
+    const reimb = evTotal * creg; // € 639.58
+    const gridCost = 0.244; // realized all-in marginal grid cost
     const solarOpp = 0.040; // EnergyVision fixed injection
 
-    const baseExtraCap = (8.482 - 4.2) * 59.49; // € 254.74
-    const curCost = 1850 * gridCost + 250 * solarOpp + baseExtraCap; // ~755
-    const curNet = reimb - curCost; // ~ -87
+    const baseExtraCap = (8.482 - houseBasePeak) * 59.49; // € 258.90
+    const curCost = (evTotal - curSolar) * gridCost + curSolar * solarOpp + baseExtraCap; // ~733 -> Wait check: 1928*0.244 + 82*0.04 + 258.9 = 470.4 + 3.3 + 258.9 = 732.6 -> net -93!
+    const curNet = reimb - curCost;
 
-    const simExtraCap = Math.max(0, (peakCap - 4.2) * 59.49);
+    const simExtraCap = Math.max(0, (peakCap - houseBasePeak) * 59.49);
     const gridPart = Math.max(0, evTotal - solarEvKwh);
     const simCost = gridPart * gridCost + solarEvKwh * solarOpp + simExtraCap;
     const simNet = reimb - simCost;
     const gain = simNet - curNet;
     const capSaved = Math.round(baseExtraCap - simExtraCap);
-    const solarGain = Math.round((solarEvKwh - 250) * (gridCost - solarOpp));
+    const solarGain = Math.round((solarEvKwh - curSolar) * (gridCost - solarOpp));
 
     return {
       reimb: Math.round(reimb),
+      curCost: Math.round(curCost),
+      curNet: Math.round(curNet),
       simCost: Math.round(simCost),
       simNet: Math.round(simNet),
       gain: Math.round(gain),
@@ -104,27 +108,27 @@
   function renderMetrics() {
     if (activeTab === "elec") {
       chartMetrics.innerHTML =
-        pill("Prélèvement réseau (12m)", "4.521 kWh", "Dont ~1.800 kWh EV remboursés") +
+        pill("Prélèvement réseau (12m)", "4.521 kWh", "Dont ~1.930 kWh EV remboursés") +
         pill("Injection solaire (12m)", "3.993 kWh", "Bolt réel 2,74 c€ vs EV fixe 4,00 c€", "text-green") +
-        pill("Gain fournisseur EnergyVision", "−347 € (An 1)", "−297 €/an dès l'an 2 (100 % pour vous)", "text-green");
+        pill("Gain fournisseur EnergyVision", "−330 € (An 1)", "−280 €/an dès l'an 2 (100 % pour vous)", "text-green");
     } else if (activeTab === "peak") {
       const costCur = Math.round(8.482 * 59.49);
       const costSim = Math.round(peakCap * 59.49);
       const save = Math.max(0, costCur - costSim);
       chartMetrics.innerHTML =
-        pill("Pic mensuel moyen actuel", "8,48 kW", `Coûte ${costCur} €/an en tarif capacitaire`, "text-coral") +
-        pill("Avec limite " + fmt(peakCap, 1) + " kW", costSim + " €/an", `Économie capacitaire : +${save} €/an`, "text-green") +
-        pill("Remboursement employeur", "31,8 c€/kWh", "Inchangé quelle que soit la puissance !", "text-amber");
+        pill("Pic mensuel moyen actuel", "8,48 kW", `Coûte ${costCur} €/an (borne 7,4 kW + souper)`, "text-coral") +
+        pill("Avec pic visé " + fmt(peakCap, 1) + " kW", costSim + " €/an", `Économie capacitaire : +${save} €/an`, "text-green") +
+        pill("Maison seule (hors EV)", "4,13 kW", "Sous la moyenne flamande (4,29 kW) !", "text-amber");
     } else if (activeTab === "gas") {
       chartMetrics.innerHTML =
         pill("Gaz naturel (12m)", "21.555 kWh", "1.888 m³ · moyenne 59 kWh/jour") +
-        pill("Nuits d'hiver (00h–06h)", "3.040 kWh", "Chaudière active toute la nuit", "text-amber") +
+        pill("Nuits d'hiver (00h–06h)", "3.040 kWh", "Chaudière active dès 01h du matin", "text-amber") +
         pill("Gain gaz EnergyVision", "−242 € (An 1)", "−192 €/an dès l'an 2 vs Bolt", "text-green");
     } else {
       chartMetrics.innerHTML =
-        pill("Surplus solaire (10h–16h)", "Pic ~2,16 kW", "Idéal pour machines & charge EV", "text-green") +
-        pill("Charge EV actuelle (≥ 6 kW)", "1.863 kWh/an", "Surtout entre 18h et 04h (hors soleil)", "text-amber") +
-        pill("Clim cave à vin (mai–oct)", "+190 W / 24h", "~110 €/été (dont 50 % sur soleil !)", "text-green");
+        pill("Surplus solaire (10h–16h)", "Onduleur 4,0 kW", "Idéal pour machines & charge EV à 3,7 kW", "text-green") +
+        pill("Charge EV actuelle (7,4 kW)", "~2.010 kWh/an", "56 sessions (dont 13 pendant le souper 17–20h)", "text-amber") +
+        pill("Clim cave à vin (mai–oct)", "+184 W / 24h", "~100–110 €/été (41 % couvert par soleil !)", "text-green");
     }
   }
 
